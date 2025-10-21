@@ -28,36 +28,144 @@ class AutoPRBot:
         self.log = logger if logger else print
 
     def generate_random_sentence(self, length: int = 200) -> str:
-        """Generate a random sentence of approximately the specified length."""
-        # Word pool for generating realistic sentences
-        subjects = ["The", "A", "This", "That", "My", "Your", "Our", "Their", "Some", "Many", "Few", "All", "Each", "Every"]
-        adjectives = ["amazing", "incredible", "fantastic", "wonderful", "brilliant", "outstanding", "remarkable", "extraordinary", "magnificent", "spectacular", "phenomenal", "exceptional", "superb", "excellent", "perfect", "flawless", "innovative", "creative", "unique", "special", "powerful", "efficient", "effective", "successful", "productive", "dynamic", "versatile", "flexible", "reliable", "robust"]
-        nouns = ["system", "application", "platform", "solution", "framework", "tool", "service", "product", "feature", "component", "module", "interface", "architecture", "design", "implementation", "algorithm", "process", "workflow", "methodology", "approach", "strategy", "technique", "method", "procedure", "protocol", "standard", "guideline", "principle", "concept", "idea"]
-        verbs = ["transforms", "enhances", "improves", "optimizes", "streamlines", "simplifies", "accelerates", "facilitates", "enables", "empowers", "supports", "provides", "delivers", "offers", "creates", "builds", "develops", "implements", "integrates", "connects", "links", "bridges", "combines", "merges", "unifies", "consolidates", "centralizes", "organizes", "structures", "arranges"]
-        objects = ["workflow", "process", "experience", "performance", "efficiency", "productivity", "quality", "reliability", "scalability", "flexibility", "usability", "accessibility", "compatibility", "integration", "collaboration", "communication", "automation", "optimization", "customization", "personalization", "visualization", "analytics", "insights", "intelligence", "capabilities", "functionality", "features", "benefits", "advantages", "opportunities"]
+        """Generate perfect PR content using realistic templates and coding terminology."""
         
-        # Generate sentence components
-        subject = random.choice(subjects)
-        adjective = random.choice(adjectives)
-        noun = random.choice(nouns)
-        verb = random.choice(verbs)
-        object_word = random.choice(objects)
+        # Realistic PR templates for different scenarios
+        pr_templates = [
+            "feat: implement {feature} with {technology} integration",
+            "fix: resolve {issue} in {component} module",
+            "refactor: optimize {system} performance using {method}",
+            "chore: update {dependency} and improve {aspect}",
+            "docs: enhance {documentation} for {feature} implementation",
+            "test: add {testing} coverage for {component} functionality",
+            "perf: improve {performance} through {optimization}",
+            "style: format {code} according to {standard} guidelines",
+            "ci: configure {automation} pipeline for {process}",
+            "build: update {build} configuration for {environment}"
+        ]
         
-        # Create base sentence
-        sentence = f"{subject} {adjective} {noun} {verb} {object_word}"
+        # Technical features and components
+        features = [
+            "authentication system", "API endpoints", "database schema", "user interface", 
+            "error handling", "logging mechanism", "caching layer", "validation logic",
+            "security measures", "performance monitoring", "data processing", "file upload",
+            "notification system", "search functionality", "reporting module", "analytics dashboard"
+        ]
         
-        # Add more words to reach target length
-        while len(sentence) < length - 10:  # Leave some buffer
-            connector = random.choice(["and", "while", "as", "since", "because", "through", "via", "using", "with", "for", "in", "on", "at", "by"])
-            additional_adjective = random.choice(adjectives)
-            additional_noun = random.choice(nouns)
-            sentence += f" {connector} {additional_adjective} {additional_noun}"
+        technologies = [
+            "React", "Node.js", "Python", "TypeScript", "MongoDB", "PostgreSQL", "Redis", 
+            "Docker", "Kubernetes", "AWS", "GraphQL", "REST API", "JWT", "OAuth", "WebSocket"
+        ]
+        
+        issues = [
+            "memory leak", "race condition", "security vulnerability", "performance bottleneck",
+            "data inconsistency", "authentication bug", "validation error", "caching issue",
+            "concurrency problem", "resource optimization", "error handling", "logging gap"
+        ]
+        
+        components = [
+            "user service", "payment module", "notification handler", "data processor",
+            "authentication middleware", "validation layer", "caching service", "logging system",
+            "API gateway", "database connector", "file handler", "email service"
+        ]
+        
+        systems = [
+            "authentication", "authorization", "data processing", "caching", "logging",
+            "monitoring", "notification", "validation", "routing", "session management"
+        ]
+        
+        methods = [
+            "algorithmic optimization", "database indexing", "caching strategy", "async processing",
+            "load balancing", "connection pooling", "memory management", "batch processing"
+        ]
+        
+        dependencies = [
+            "React", "Express", "Mongoose", "Redis", "Jest", "Webpack", "Babel", "ESLint",
+            "TypeScript", "Lodash", "Moment.js", "Axios", "Socket.io", "Passport", "Helmet"
+        ]
+        
+        aspects = [
+            "code quality", "performance", "security", "maintainability", "scalability",
+            "reliability", "usability", "accessibility", "documentation", "testing coverage"
+        ]
+        
+        # Select a random template and fill it with appropriate terms
+        template = random.choice(pr_templates)
+        
+        # Fill template with appropriate substitutions
+        if "{feature}" in template:
+            template = template.replace("{feature}", random.choice(features))
+        if "{technology}" in template:
+            template = template.replace("{technology}", random.choice(technologies))
+        if "{issue}" in template:
+            template = template.replace("{issue}", random.choice(issues))
+        if "{component}" in template:
+            template = template.replace("{component}", random.choice(components))
+        if "{system}" in template:
+            template = template.replace("{system}", random.choice(systems))
+        if "{method}" in template:
+            template = template.replace("{method}", random.choice(methods))
+        if "{dependency}" in template:
+            template = template.replace("{dependency}", random.choice(dependencies))
+        if "{aspect}" in template:
+            template = template.replace("{aspect}", random.choice(aspects))
+        if "{testing}" in template:
+            template = template.replace("{testing}", random.choice(["unit", "integration", "end-to-end", "performance", "security"]))
+        if "{optimization}" in template:
+            template = template.replace("{optimization}", random.choice(methods))
+        if "{performance}" in template:
+            template = template.replace("{performance}", random.choice(["response time", "memory usage", "CPU utilization", "database queries", "API calls"]))
+        if "{code}" in template:
+            template = template.replace("{code}", random.choice(["JavaScript", "Python", "TypeScript", "CSS", "HTML"]))
+        if "{standard}" in template:
+            template = template.replace("{standard}", random.choice(["ESLint", "Prettier", "Airbnb", "Google", "Standard"]))
+        if "{automation}" in template:
+            template = template.replace("{automation}", random.choice(["CI/CD", "deployment", "testing", "monitoring", "backup"]))
+        if "{process}" in template:
+            template = template.replace("{process}", random.choice(["build", "deployment", "testing", "code review", "release"]))
+        if "{build}" in template:
+            template = template.replace("{build}", random.choice(["Webpack", "Vite", "Rollup", "Parcel", "Babel"]))
+        if "{environment}" in template:
+            template = template.replace("{environment}", random.choice(["development", "staging", "production", "testing", "local"]))
+        
+        # Add additional context to reach target length
+        additional_contexts = [
+            "This improves overall system reliability and user experience.",
+            "The changes enhance performance and maintainability.",
+            "This update ensures better error handling and debugging capabilities.",
+            "The implementation follows best practices and coding standards.",
+            "This resolves the issue and prevents future occurrences.",
+            "The refactoring improves code readability and maintainability.",
+            "This update includes comprehensive testing and documentation.",
+            "The changes optimize resource usage and system performance.",
+            "This implementation provides better security and data protection.",
+            "The update includes proper error handling and logging mechanisms."
+        ]
+        
+        # Build the complete content
+        content = template
+        
+        # Add additional context if needed to reach target length
+        while len(content) < length - 50:
+            context = random.choice(additional_contexts)
+            content += " " + context
+            
+            # Add more technical details occasionally
+            if random.random() < 0.4:
+                technical_details = [
+                    f"Updated {random.choice(dependencies)} to latest version.",
+                    f"Added {random.choice(['unit', 'integration', 'e2e'])} tests for {random.choice(components)}.",
+                    f"Improved {random.choice(['error handling', 'logging', 'monitoring'])} capabilities.",
+                    f"Enhanced {random.choice(['security', 'performance', 'scalability'])} measures.",
+                    f"Refactored {random.choice(components)} for better maintainability."
+                ]
+                content += " " + random.choice(technical_details)
         
         # Truncate to exact length if needed
-        if len(sentence) > length:
-            sentence = sentence[:length-3] + "..."
+        if len(content) > length:
+            content = content[:length-3] + "..."
         
-        return sentence
+        return content
 
     def branches_have_diffs(self) -> bool:
         url = f"https://api.github.com/repos/{self.repo}/compare/{self.base_branch}...{self.head_branch}"
