@@ -1,0 +1,7 @@
+# Auto PR Bot - Python Dependencies
+
+# HTTP requests for GitHub API
+requests>=2.31.0
+
+# No additional dependencies required for tkinter (included in Python standard library)
+
